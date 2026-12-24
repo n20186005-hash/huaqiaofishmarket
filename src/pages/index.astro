@@ -277,7 +277,27 @@ const mapSrc = MAPS_EMBED_SRC;
           ['🛏️ 住宿','若要搭早班船、看港區晨昏或串聯大鵬灣，可搜尋東港鎮合法旅館、旅店、民宿等類型，並在臺灣旅宿網確認登記狀態。'],
           ['🛒 商超／補給','東港市區可補充飲水、雨具、保冷袋、日用品與簡易藥品；請依步行距離與營業狀況自行選擇，不指定商戶。'],
           ['⛽ 加油／EV 充電','本指南未核實特定加油或充電設施的位置與營運，請先安排補給。電動車充電點變動較快，出發前請以車廠、停車場或公用充電即時地圖確認可用性與規格。']
-        ].map(([h,p])=><article class="card p-6"><h3 class="text-lg font-black">{h}</h3><p class="mt-2 text-sm text-[#526d72]">{p}</p></article>)}
+        ].map(([h, p]) => (
+          <article class="card p-6">
+            <h3 class="text-lg font-black">{h}</h3>
+            <p class="mt-2 text-sm text-[#526d72]">{p}</p>
+            {h === '🛏️ 住宿' && (
+              <aside class="lodging-offer" aria-labelledby="lodging-offer-title">
+                <p class="text-sm font-bold text-[#074f58]">廣告｜住宿推廣</p>
+                <h4 id="lodging-offer-title" class="mt-1 text-base font-black">東港幸福168民宿</h4>
+                <p class="mt-1 text-sm text-[#526d72]">屏東縣東港鎮新興三街168號。<a class="underline underline-offset-2" href="https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=6119">臺灣旅宿網登記資料</a></p>
+                <p class="mt-2 text-sm text-[#526d72]">此連結供查詢住宿。逛市場可直接前往，渡輪船票與接送請另行安排。</p>
+                <p class="mt-3 text-sm font-bold" id="lodging-offer-disclosure">透過此連結完成符合資格的訂房，本站可能獲得佣金。</p>
+                <a
+                  class="lodging-offer-cta"
+                  href="https://tw.trip.com/hotels/pingtung-hotel-detail-11406138/hapiness168-bnb/?Allianceid=7974128&amp;SID=300882170&amp;trip_sub1=huaqiaofishmarket&amp;trip_sub3=D22536229"
+                  rel="sponsored"
+                  aria-describedby="lodging-offer-disclosure"
+                >到 Trip.com 查詢住宿</a>
+              </aside>
+            )}
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -330,3 +350,50 @@ const mapSrc = MAPS_EMBED_SRC;
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .lodging-offer {
+    margin-top: 1rem;
+    border: 1px solid #aecac7;
+    border-radius: 0.75rem;
+    background: #edf5f2;
+    padding: 0.875rem;
+  }
+
+  .lodging-offer-cta {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 64px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.75rem;
+    border-radius: 0.5rem;
+    background: #074f58;
+    color: #fff;
+    padding: 0.625rem;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    scroll-margin-block: 7rem 14rem;
+  }
+
+  .lodging-offer-cta:hover {
+    background: #063b43;
+    text-decoration: underline;
+  }
+
+  .lodging-offer-cta:focus-visible {
+    outline: 3px solid #074f58;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .lodging-offer-cta {
+      width: 280px;
+      max-width: 100%;
+    }
+  }
+</style>
