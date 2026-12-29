@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export function getStaticPaths(){
+ const data=[
+ ['mangrove-park','紅樹林濕地公園','屏東東港大鵬灣西側','從泥面讀潮水','復育區承接社區及養殖排水。找一段能從步道看見樹根的位置，比較泥面露出與被水覆蓋的地方，別為了拍近照進入復育地。','上午留 45–60 分，帶望遠鏡和飲水。下雨後木面濕滑，可縮短成入口觀察，再叫車到橋側看潮口。','attraction/AttractionPage?a=263',1],
+ ['vase-rock','花瓶岩','屏東小琉球白沙觀光港旁','從岸上看珊瑚礁岩柱','從白沙港沿公共道路向靈山寺前的海岸走，預留 10–15 分。在陸側看岩柱的窄底和寬頂，等進出港的船經過，便能看出岩石的尺度。','留 30–45 分。浪大時不要靠近礁面，看到海龜也不要追逐或碰觸。若走道封閉，直接回港，確認回程報到時間。','attraction/AttractionPage?a=222',2],
+ ['bay-visitor-center','大鵬灣遊客中心','屏東縣東港鎮大潭路169號','午後認識潟湖的室內一站','把青洲灣和跨海大橋的位置記下來，再到中心找旅遊展示，讓孩子指出海水從哪裡進入潟湖。若還有時間，向服務台詢問當日開放的濕地步道。','一般參觀抓 40–60 分。若同行有人使用推車或輪椅，先問上下車點與無階梯入口；團體解說另洽中心。','TripInfo/articles?a=525',3],
+ ['left-bank-wetland','左岸濕地公園','屏東林邊大排西側、大鵬灣南端','看水路與映霞橋亭','從公園入口依標示找橋亭，留意木百葉形成的光影，再看排水如何進入人工濕地。步行時和自行車保持距離，拍照請讓出橋面。','上午留 35–45 分。入口先約回程上車地點。若橋段維修，折返後搭車往崎峰，別沿水溝或魚塭另找捷徑。','attraction/AttractionPage?a=255',4],
+ ['qifeng-wetland','崎峰濕地公園','屏東縣林邊鄉崎峰社區旁','在滯洪池旁等水鳥','這片位於潟湖東南方的濕地兼顧滯洪與淨水。先從開放的岸邊看水域分區，再依標示前往賞鳥亭，找停在水邊或淺灘的鳥影。','午前留 45–60 分，不播放鳥音、不餵食。遇積水或雷雨取消戶外段，改往林邊車站，別進入周邊私人魚塭。','attraction/AttractionPage?a=194',4],
+ ['linbian-station','林邊車站','屏東縣林邊鄉臺鐵林邊站前廣場','把魚塭風景接回小鎮','從崎峰搭車來到高架車站，先在站前廣場找石斑魚裝置，對照沿途看見的養殖池，再步行到附近街道用餐。','午間留 50–70 分。進站乘車前先查停靠班次、方向與票種；若仍要回東港取行李，優先保留原本的接送。','Experience/Articles?a=130',4]
+ ] as const;
+ return data.map(([place,name,where,heading,intro,tip,url,line])=>({params:{place},props:{name,where,heading,intro,tip,url,line}}))
+}
+const {name,where,heading,intro,tip,url,line}=Astro.props;
+---
+<BaseLayout title={name+'交通與散步指南｜'+heading} description={where+'。'+intro}>
+<article class="shell section">
+ <p class="eyebrow">{where}</p><h1 class="h2">{name}：{heading}</h1>
+ <p class="lead">{intro}</p><h2 class="mt-8 text-xl font-black">停留時間與接駁</h2><p class="lead">{tip}</p>
+ <nav class="mt-8 flex flex-wrap gap-4 font-bold underline">
+ <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('屏東 '+name)}>地圖查找{name}</a>
+ <a href={'https://www.dbnsa.gov.tw/zh-tw/'+url}>大鵬灣管理處資料</a>
+ <a href={'/donggang-travel-map/#line'+line}>回東港地圖看第{line+1}線</a>
+ </nav>
+</article>
+</BaseLayout>
+<style>nav a{display:flex;align-items:center;min-height:48px;scroll-margin-top:110px}nav a:focus-visible{outline:3px solid #bb3026}</style>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const routes=[
+ ['人文','從廟埕走到魚市','#aa3227','東港市區｜步行半日・約 3 小時','第一次來，先看廟埕與牌樓，再到街上找一碗飯湯，午餐留給市場。',[
+ ['東港東隆宮','/nearby/donglong-temple/','上午從廟埕起步，留 30–40 分。一般參拜免票，遇科儀讓出動線，拍攝先詢問。'],
+ ['東港老街','/nearby/donggang-old-street/','往市區中山路一帶步行預留 10–20 分。午前用 35–50 分看街屋、找米食；街道自由走，餐飲另計。'],
+ ['華僑市場','/','往朝隆路步行抓 15–25 分。午間留 60–80 分，自行入場免票；料理前分開問秤重和代工費。']
+ ],'散客不用訂團。先查市場清潔日，若休市就在街上用餐，改看漁港公共區的船影。','/hours/','核對營業與休市'],
+ ['生態','看潮水怎麼進入潟湖','#00684c','大鵬灣西岸｜短程搭車・約 3–4 小時','想看招潮蟹與水鳥，帶望遠鏡，從泥灘一路看到潮口。',[
+ ['紅樹林濕地公園','/stops/mangrove-park/','上午從開放步道開始，留 45–60 分。自行觀察免預約，先停下腳步，等泥面有動靜再看。'],
+ ['鵬灣跨海大橋','/nearby/dapeng-bay/','搭車至橋側合法停車區抓 5–15 分，午前由岸上看水流 25–35 分。遠觀免票，不在橋面臨停。'],
+ ['青洲灣','/nearby/qingzhou/','轉車含找車位留 10–15 分，午前沿開放木棧道走 35–50 分。入園免費，租借另計。']
+ ],'自走不必預訂水上活動。出發先查潮汐，漲潮時留在步道看樹冠，遇封閉就跳過該段。','/nearby/dapeng-wetland/','看環灣濕地指南'],
+ ['濱海','搭船去看花瓶岩','#1455ad','東港往返小琉球｜含候船、午餐約 6–8 小時','想看珊瑚礁海岸又不想環島，選白沙港進出，只走港旁一段。',[
+ ['東琉線碼頭','/transport/donggang-ferry/','早上從東港出發。先留 45–60 分取票候船，實際報到期限依船公司。乘船須買票，先認清出發港。'],
+ ['白沙觀光港','/nearby/liuqiu/','船程約 30 分，上午下船留 20–30 分找回程櫃檯和集合點。公共區散步免另購票。'],
+ ['花瓶岩','/stops/vase-rock/','從港邊依行人動線走約 10–15 分。午前在岸上看岩柱 30–45 分，遠觀不用訂浮潛；原路回港吃午餐。']
+ ],'以泰富官網時刻表為例，可查東港 09:00 去、小琉球 14:30 回的組合。選日期後先查雙向班次與票況，回程提早一小時到港，另留約半小時航程。海象可能改班或停航，別押最後一班。','https://www.tfexpress.com.tw/chuanban.html','查泰富時刻與取票規則'],
+ ['親子','找漁船、看沙岸、認識潟湖','#824190','東港至大鵬灣｜搭車約 4–5 小時','帶學齡孩子，先吃飯再散步，午後把最熱的時段留給室內展示。',[
+ ['華僑市場','/','近午由入口集合，免入場券。留 60–80 分挑熟食，先問過敏原；推車避開卸貨區和濕滑走道。'],
+ ['青洲灣','/nearby/qingzhou/','午餐後搭車預留 15–25 分，免費入園。用 25–40 分在岸上找海平線的小琉球，風大或太曬直接跳過。'],
+ ['大鵬灣遊客中心','/stops/bay-visitor-center/','接著搭車抓 15–25 分，下午看展示 40–60 分，一般參觀免票。請孩子找出剛才經過的出海口。']
+ ],'自助參觀先查開館公告。若需要兒童安全座椅，訂車時就確認尺寸與數量；下雨保留用餐及室內段。','https://www.dbnsa.gov.tw/zh-tw/TripInfo/articles?a=525','查遊客中心與青洲灣資訊'],
+ ['鄉野','順著排水路看林邊魚塭','#924709','大鵬灣南側至林邊｜東港往返包車約 4–5 小時','喜歡農漁村風景，沿南岸往東走，從水路看養殖聚落與鐵路小鎮。',[
+ ['左岸濕地公園','/stops/left-bank-wetland/','早上由市場搭車預留 25–35 分。沿開放路段找映霞橋亭，停 35–45 分，戶外散步不用訂位。'],
+ ['崎峰濕地公園','/stops/qifeng-wetland/','往崎峰社區搭車留 10–20 分。午前留 45–60 分看滯洪池和魚塭地景，自行賞鳥免預約，勿進私人產業道路。'],
+ ['林邊車站','/stops/linbian-station/','搭車向東留 15–25 分，午間在站前廣場看石斑魚裝置、到街上吃飯共 50–70 分。廣場免票，搭火車另購票。']
+ ],'先約好司機在各入口等候，回東港留 25–40 分。若接臺鐵，先看林邊站有停靠的班次，取消回程車段。','https://www.railway.gov.tw/tra-tip-web/tip/tip001/tip112/gobytime','查臺鐵停靠時間']
+] as const;
+const faq=[
+ ['只有兩小時，市場和大鵬灣都排得下嗎？','建議留在東港。市場吃飯抓一小時，剩下時間選東隆宮或老街一處，留出移動與回程餘裕。'],
+ ['沒開車可以去小琉球嗎？','可以。先搭客運到東港，另留到碼頭與取票的時間。選抵達白沙觀光港的船，花瓶岩可步行前往。若回程客運接不上，就把去程和回程船一起往前調。'],
+ ['退潮就能帶孩子下去找螃蟹嗎？','退潮只表示水位變化。留在開放步道觀察，不踏泥灘或礁岩；遇浪大、雷雨或封閉，直接離開岸邊。'],
+ ['停航當天怎麼換線？','先向原船公司確認退改，再查市場休市日。風雨不強可選人文線；有警報就延後外出，別改去橋邊看浪。']
+];
+---
+<BaseLayout title="東港旅遊地圖｜華僑市場、大鵬灣與小琉球五條自由行路線" description="從東港華僑市場出發，按半日或一天挑選五條路線。看手繪地圖，查小琉球來回船班、濕地潮汐、親子雨備及林邊接駁。">
+<div class="shell journey">
+<p class="eyebrow">屏東・東港出發</p>
+<h1 class="h2">東港旅遊地圖：從華僑市場出發的五條路線</h1>
+<div class="intro"><figure><img src="/donggang-guide.svg" width="288" height="434" alt="東港市區在大鵬灣西北，小琉球在東港西南海上，林邊在潟湖東南側。五線順序見下方各站。" /><figcaption>方位示意・各段不等比例，請依現場指標通行。</figcaption></figure>
+<div><p>先決定搭不搭船。半天就走市區，想看水鳥去灣西，想看魚塭往林邊。帶孩子可以縮短海邊停留；要去小琉球，先挑回程船，再決定幾點出門。</p>
+<nav aria-label="五線圖例">{routes.map(([kind,title,color],i)=><a style={{'--route':color}} href={'#line'+i}>{i+1}　{kind}｜{title}</a>)}</nav>
+<p>各線可單獨走。時間是供安排的寬鬆估算，搭車段以汽車計，連假另加塞車與候車時間。先查<a href="/transport/public-transit/">到東港的公共運輸</a>或<a href="/parking/">停車位置</a>。</p></div></div>
+{routes.map(([kind,title,color,time,who,spots,tip,url,label],i)=><article class="card" id={'line'+i} style={{'--route':color}}>
+<strong>{i+1}　{kind}線</strong><h2>{title}</h2><b>{time}</b><p>{who}</p>
+<ol>{spots.map(([name,path,details])=><li><a href={path}>{name}</a><p>{details}</p></li>)}</ol>
+<p>{tip} <a href={url}>{label} →</a></p><a href="#main-content">返回五線地圖 ↑</a></article>)}
+<section><h2>行前先留意這幾件事</h2>
+<p>夏天先走戶外，午後遇雷雨就換成<a href="/itineraries/rainy-day/">雨天行程</a>。冬季海風強，賞鳥帶防風外套。出門前重看氣象署的<a href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html">鄉鎮預報</a>、<a href="https://www.cwa.gov.tw/V8/C/M/tide.html">潮汐</a>和<a href="https://www.cwa.gov.tw/V8/C/M/TownCoastal/TownCoastal_Map.html">近海資訊</a>，另查船公司公告。</p>
+<p>連假訂好日期就查船票，先核對每人的乘船證件。海外旅客依國籍查護照與簽證條件，離線保存保險、電子行程與回程票。出發前設定漫遊或 eSIM，備妥適用 110V 的扁腳插頭。</p>
+<p>帶小額新臺幣，刷卡前先問店家，帳單若含服務費通常不用另給小費。碼頭顧好隨身包，孩子由大人牽好，廟內衣著整齊並保持安靜。報警撥 110，消防救護撥 119。</p>
+<h3>隔天搭早船，今晚住東港嗎？</h3>
+<p>若首班客運趕不上報到，可看<a href="/itineraries/liuqiu-combo/">兩天一夜安排</a>，先向住宿方確認入住時間和清晨叫車。市場可免費自逛，住宿另選，房價、空房與取消條件以訂房頁為準，船票另辦。</p>
+<a class="stay" href="/#lodging-offer-title">查看東港幸福168民宿與 Trip.com 訂房入口</a>
+<p>首頁含合作連結，透過該連結完成符合資格的訂房，本站可能獲得佣金。</p></section>
+<section><h2>東港行程常見問題</h2>{faq.map(([q,a])=><div><h3>{q}</h3><p>{a}</p></div>)}</section>
+</div>
+</BaseLayout>
+<style>
+.journey{padding-block:3rem;line-height:1.85;overflow-wrap:anywhere}
+.intro{display:grid;align-items:center;gap:2rem;margin-block:2rem}
+@media(min-width:800px){.intro{grid-template-columns:36% 1fr}}
+figure{text-align:center;font-size:14px}img{margin:auto;width:min(100%,360px);height:auto}
+article,section{margin:2rem auto;padding:clamp(1rem,4vw,3rem);max-width:900px;scroll-margin-top:105px}
+article{border-top:6px solid var(--route)}strong{color:var(--route)}
+h2{font-size:clamp(1.45rem,3vw,2rem);font-weight:900}h3{font-size:1.2rem;font-weight:800;margin-top:1.6rem}
+p{margin:.7rem 0}ol{list-style:decimal;padding-left:1.5rem}li{margin:1rem 0}a{text-decoration:underline;text-underline-offset:4px;color:#075762;font-weight:800;scroll-margin:110px 0 260px}
+nav a,.stay{display:flex;align-items:center;min-height:52px;padding:.75rem;margin:.6rem 0;border-radius:12px;background:white;border-left:6px dashed var(--route);text-decoration:none}
+.stay{background:#075762;color:white;justify-content:center;text-align:center;border:none;width:100%}
+a:focus-visible{outline:3px solid #ad351e;outline-offset:3px}
+</style>

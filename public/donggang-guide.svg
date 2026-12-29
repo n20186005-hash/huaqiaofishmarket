@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 434" width="288" height="434">
+<title>東港五線方位圖</title>
+<rect width="288" height="434" rx="18" fill="#c8e9e5"/>
+<path fill="#fff2cd" d="M0 0H288V352Q251 341 224 323T140 274L105 223Q78 190 73 132L49 84Q46 55 0 44Z"/>
+<path fill="#94d2ca" d="M114 208Q122 164 172 171T228 220Q232 266 197 276Q158 279 147 249L112 228L91 225Z"/>
+<path fill="#fff2cd" d="M13 407Q1 381 53 347Q82 334 83 359Q80 383 41 415Q23 424 13 407"/>
+<g stroke="#316973" fill="none" stroke-linecap="round"><path d="M12 170q4 5 8 0m-8 7q4 5 8 0M4 274q6 5 12 0t12 0M197 366q6 5 12 0t12 0"/>
+<path d="M201 66h40l-6 9h-26zm19 0V38l15 21h-15m-4-16-12 16h12z" fill="#fff"/>
+<path d="M263 48V19l-5 12 5-5 5 5-5-12" stroke-width="2"/></g>
+<g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6">
+<path stroke="#aa3227" d="M116 100L155 48 61 63"/>
+<path stroke="#00684c" d="M111 159L116 219 94 240"/>
+<path stroke="#1455ad" d="M49 91Q7 184 68 375L48 352"/>
+<path stroke="#824190" d="M61 63Q84 205 94 240Q137 157 218 146"/>
+<path stroke="#924709" d="M164 288L214 299 267 312"/>
+</g>
+<g fill="#093940" stroke="#fff" stroke-width="2">
+<circle cx="116" cy="100" r="5"/><circle cx="155" cy="48" r="5"/><circle cx="61" cy="63" r="5"/>
+<circle cx="111" cy="159" r="5"/><circle cx="116" cy="219" r="5"/><circle cx="94" cy="240" r="5"/>
+<circle cx="49" cy="91" r="5"/><circle cx="68" cy="375" r="5"/><circle cx="48" cy="352" r="5"/>
+<circle cx="218" cy="146" r="5"/><circle cx="164" cy="288" r="5"/><circle cx="214" cy="299" r="5"/><circle cx="267" cy="312" r="5"/>
+</g>
+<g font-family="sans-serif" font-weight="700" font-size="14" fill="#07313a" stroke="#fffdf6" stroke-width="3" paint-order="stroke">
+<text x="13" y="24">東港五線圖</text><text x="256" y="66">北</text>
+<text x="13" y="52">華僑市場</text><text x="130" y="34">老街</text><text x="127" y="106">東隆宮</text>
+<text x="3" y="82">東琉碼頭</text><text x="89" y="147">紅樹林</text><text x="194" y="133">遊客中心</text>
+<text x="125" y="242">跨海大橋</text><text x="163" y="219">大鵬灣</text><text x="67" y="259">青洲灣</text>
+<text x="131" y="310">左岸</text><text x="194" y="287">崎峰</text><text x="221" y="333">林邊車站</text>
+<text x="72" y="328">小琉球</text><text x="78" y="380">白沙港</text><text x="4" y="367">花瓶岩</text>
+<text x="130" y="406">先查海象，再排船班</text></g></svg>
